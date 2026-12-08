@@ -1,0 +1,24 @@
+CREATE DATABASE IF NOT EXISTS glowup CHARACTER SET utf8mb4;
+USE glowup;
+CREATE TABLE IF NOT EXISTS users(
+  id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(120) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL, role ENUM('customer','mua','admin') NOT NULL DEFAULT 'customer',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS mua_profiles(
+  id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, bio TEXT, city VARCHAR(60) NOT NULL,
+  styles VARCHAR(255) NOT NULL, price INT NOT NULL, min_price INT NOT NULL, verified TINYINT(1) DEFAULT 0,
+  FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS bookings(
+  id INT AUTO_INCREMENT PRIMARY KEY, customer_id INT NOT NULL, mua_id INT NOT NULL, style VARCHAR(40) NOT NULL,
+  date DATE NOT NULL, start_time TIME NOT NULL, duration INT NOT NULL DEFAULT 90, address VARCHAR(255),
+  price INT NOT NULL, status ENUM('pending','negotiation','confirmed','waiting_payment','completed','cancelled') DEFAULT 'pending',
+  paid TINYINT(1) DEFAULT 0, pay_method VARCHAR(30), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY(customer_id) REFERENCES users(id), FOREIGN KEY(mua_id) REFERENCES mua_profiles(id));
+CREATE TABLE IF NOT EXISTS negotiations(
+  id INT AUTO_INCREMENT PRIMARY KEY, booking_id INT NOT NULL, by_role ENUM('customer','mua') NOT NULL,
+  amount INT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY(booking_id) REFERENCES bookings(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS reviews(
+  id INT AUTO_INCREMENT PRIMARY KEY, booking_id INT NOT NULL UNIQUE, mua_id INT NOT NULL, customer_id INT NOT NULL,
+  rating TINYINT NOT NULL, comment TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY(booking_id) REFERENCES bookings(id) ON DELETE CASCADE);

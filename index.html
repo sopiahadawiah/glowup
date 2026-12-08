@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlowUp – Find Your Beauty, Book Your Artist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header><nav>
+  <a class="logo" href="#/">GlowUp</a>
+  <a href="#/explore">Explore MUA</a>
+  <a data-for="customer" href="#/bookings">Riwayat Pesanan</a>
+  <a data-for="mua" href="#/dashboard">Dashboard MUA</a>
+  <a data-for="admin" href="#/admin">Dashboard Admin</a>
+  <a data-for="guest" href="#/login">Login</a>
+  <a data-for="guest" class="btn sm" href="#/register">Daftar</a>
+  <span data-for="customer mua admin" class="muted" id="who"></span>
+  <a data-for="customer mua admin" href="#" id="out" class="btn sm ghost">Logout</a>
+</nav></header>
+
+<div id="alert" class="alert" hidden></div>
+<main id="app">
+
+<!-- ========== HOME ========== -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>Find your beauty, book your artist.</h1>
+      <p>Pilih gaya makeup, lihat siapa yang tersedia, lalu tawar langsung dengan MUA.</p>
+      <div class="chips" id="hc">
+        <button class="chip" data-s="Natural Makeup"> .☘︎ Natural Makeup</button>
+        <button class="chip" data-s="Korean Makeup">𐙚 Korean Makeup</button>
+        <button class="chip" data-s="Soft Glam">.✦ ݁˖ Soft Glam</button>
+        <button class="chip" data-s="Bold Glam">࣪ ִֶָ☾. Bold Glam</button>
+        <button class="chip" data-s="Bridal Makeup">᭪༊ Bridal Makeup</button>
+        <button class="chip" data-s="Graduation Makeup">.⋆❀° Graduation Makeup</button>
+        <button class="chip" data-s="Party Makeup">𑣲𝄞 Party Makeup</button>
+        <button class="chip" data-s="Traditional Makeup">݁˖ ͙͘͡★ Traditional Makeup</button>
+      </div>
+      <p id="hn" class="muted"></p>
+      <a class="btn" id="hb" href="#/explore">Find Your MUA</a>
+    </div>
+    <div class="hero-art" id="ha"></div>
+  </div>
+
+  <h2>Hasil makeup terbaru</h2><br>
+  <div class="gallery" id="gallery"></div>
+
+  <h2 style="margin-top:40px">MUA populer</h2><br>
+  <div class="grid" id="popular"></div>
+
+  <h2 style="margin-top:40px">Cara kerja</h2><br>
+  <div class="grid steps">
+    <div class="card"><h3>Pilih style</h3><p class="muted">Tentukan gaya makeup sesuai acara: wisuda, pesta, atau pernikahan.</p></div>
+    <div class="card"><h3>Temukan MUA</h3><p class="muted">Filter berdasarkan daerah, harga, dan rating, lalu lihat portofolionya.</p></div>
+    <div class="card"><h3>Booking & tawar</h3><p class="muted">Pilih jam yang tersedia, ajukan harga, dan sepakati langsung dengan MUA.</p></div>
+    <div class="card"><h3>Bayar & ulas</h3><p class="muted">Bayar lewat QRIS, transfer, atau e-wallet, lalu beri ulasan setelah selesai.</p></div>
+  </div>
+
+  <h2 style="margin-top:40px">Kata pelanggan</h2><br>
+  <div class="grid">
+    <div class="card"><p>"Bisa lihat jadwal kosong langsung, tidak perlu chat satu-satu."</p><small class="muted">Komang, Singaraja</small></div>
+    <div class="card"><p>"Harga bisa ditawar dan hasilnya rapi untuk wisuda."</p><small class="muted">Putu, Lovina</small></div>
+    <div class="card"><p>"Jadwal pengantin tidak bentrok, semuanya tercatat di satu tempat."</p><small class="muted">Made, Denpasar</small></div>
+  </div>
+</section>
+
+<!-- ========== EXPLORE ========== -->
+<section class="view" id="v-explore" hidden>
+  <h2>Explore MUA</h2>
+  <div class="filters">
+    <input id="fq" placeholder="Cari nama MUA">
+    <select id="fs"><option value="">Semua style</option><option>Natural Makeup</option><option>Korean Makeup</option><option>Soft Glam</option><option>Bold Glam</option><option>Bridal Makeup</option><option>Graduation Makeup</option><option>Party Makeup</option><option>Traditional Makeup</option></select>
+    <select id="fc"><option value="">Semua daerah</option><option>Singaraja</option><option>Lovina</option><option>Seririt</option><option>Denpasar</option><option>Badung</option><option>Gianyar</option></select>
+    <input id="fm" type="number" placeholder="Harga maks (Rp)">
+    <select id="fo"><option value="">Terbaru</option><option value="price">Harga termurah</option><option value="rating">Rating tertinggi</option></select>
+  </div>
+  <div id="res" class="grid"></div>
+</section>
+
+<!-- ========== DETAIL MUA ========== -->
+<section class="view" id="v-mua" hidden>
+  <div class="two">
+    <div>
+      <h1 id="m-name"></h1>
+      <p class="muted" id="m-meta"></p>
+      <p id="m-bio" style="margin-top:10px"></p>
+      <h3 style="margin-top:20px">Portofolio & style</h3>
+      <div class="photos" id="m-photos"></div>
+      <p class="price" id="m-price"></p>
+      <h3 style="margin-top:20px">Ulasan</h3>
+      <div id="m-reviews"></div>
+    </div>
+    <div class="card sticky">
+      <h3>Pesan jadwal</h3>
+      <p class="muted" id="bk-msg" style="margin:10px 0"></p>
+      <a class="btn" id="bk-login" href="#/login" hidden>Login</a>
+      <div id="bk-form" style="display:grid;gap:10px;margin-top:10px" hidden>
+        <label>Style</label><div class="chips" id="bs" style="margin:0"></div>
+        <label>Tanggal</label><input id="bd" type="date">
+        <label>Durasi</label><select id="bu"><option value="60">60 menit</option><option value="90" selected>90 menit</option><option value="120">120 menit</option><option value="180">180 menit</option></select>
+        <label>Jam mulai</label><div id="sl" class="slots"></div>
+        <label>Alamat lokasi</label><textarea id="ba" rows="2" placeholder="Alamat lengkap tempat makeup"></textarea>
+        <label class="tog"><input type="checkbox" id="bn"> Saya mau tawar harga</label>
+        <div id="bw" hidden><input type="range" id="bo" step="5000"></div>
+        <div class="sum" id="sm"></div>
+        <button class="btn" id="bk">Booking sekarang</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LOGIN ========== -->
+<section class="view" id="v-login" hidden>
+  <form class="card" id="f-login">
+    <h2>Login</h2>
+    <label>Email</label><input name="email" type="email" required>
+    <label>Password</label><input name="password" type="password" required>
+    <button class="btn">Login</button>
+    <small class="muted">Akun demo (password: <b>password123</b>)<br>Pelanggan: customer@glowup.test<br>MUA: ayu@glowup.test · dewi@glowup.test · rara@glowup.test<br>Admin: admin@glowup.test / admin123</small>
+    <small>Belum punya akun? <a href="#/register" class="price">Daftar</a></small>
+  </form>
+</section>
+
+<!-- ========== REGISTER ========== -->
+<section class="view" id="v-register" hidden>
+  <form class="card" id="f-register">
+    <h2>Buat akun</h2>
+    <label>Nama</label><input name="name" required>
+    <label>Email</label><input name="email" type="email" required>
+    <label>Password (min. 6 karakter)</label><input name="password" type="password" required minlength="6">
+    <label>Daftar sebagai</label>
+    <select name="role" id="rl"><option value="customer">Pelanggan</option><option value="mua">Makeup Artist</option></select>
+    <div id="mf" style="display:none;gap:10px">
+      <label>Daerah</label><select name="city"><option>Singaraja</option><option>Lovina</option><option>Seririt</option><option>Denpasar</option><option>Badung</option><option>Gianyar</option></select>
+      <label>Style yang dikuasai</label>
+      <div class="check">
+        <label><input type="checkbox" name="st[]" value="Natural Makeup">Natural</label><label><input type="checkbox" name="st[]" value="Korean Makeup">Korean</label>
+        <label><input type="checkbox" name="st[]" value="Soft Glam">Soft Glam</label><label><input type="checkbox" name="st[]" value="Bold Glam">Bold Glam</label>
+        <label><input type="checkbox" name="st[]" value="Bridal Makeup">Bridal</label><label><input type="checkbox" name="st[]" value="Graduation Makeup">Graduation</label>
+        <label><input type="checkbox" name="st[]" value="Party Makeup">Party</label><label><input type="checkbox" name="st[]" value="Traditional Makeup">Traditional</label>
+      </div>
+      <label>Harga layanan (Rp)</label><input name="price" type="number">
+      <label>Harga minimum negosiasi (Rp)</label><input name="min_price" type="number">
+      <label>Bio</label><textarea name="bio" rows="2"></textarea>
+      <label>Foto hasil makeup (wajib, 1–8 foto, maks. 4 MB/foto). Pilih keterangan style tiap foto.</label>
+      <input type="file" name="photos[]" id="rph" accept="image/*" multiple><div class="plist" id="rth"></div>
+      <label>Rekening bank untuk pembayaran</label>
+      <select name="bank_name"><option value="">Pilih bank</option><option>BPD Bali</option><option>BCA</option><option>BRI</option><option>BNI</option><option>Mandiri</option></select>
+      <input name="bank_account" placeholder="Nomor rekening" inputmode="numeric"><input name="bank_holder" placeholder="Atas nama">
+      <label>QRIS (boleh dikosongkan jika rekening diisi)</label><input type="file" name="qris" accept="image/*">
+    </div>
+    <button class="btn">Daftar</button>
+    <small>Sudah punya akun? <a href="#/login" class="price">Login</a></small>
+  </form>
+</section>
+
+<!-- ========== PESANAN (pelanggan) & DASHBOARD (MUA) ========== -->
+<section class="view" id="v-bookings" hidden>
+  <h2 id="bk-title"></h2>
+  <div class="alert" id="mua-pending" hidden>Akun menunggu verifikasi admin. Profil tampil di Explore setelah diverifikasi.</div>
+  <div class="card" id="mua-tools" hidden style="margin:16px 0">
+    <h3>Portofolio & pembayaran</h3>
+    <form id="f-mtools" style="display:grid;gap:10px;margin-top:10px">
+      <label>Portofolio saat ini (ubah style atau penjelasan lalu klik Simpan)</label>
+      <div class="plist" id="mt-photos"></div>
+      <label>Tambah foto baru (pilih keterangan style tiap foto)</label>
+      <input type="file" name="photos[]" id="mph" accept="image/*" multiple><div class="plist" id="mt-new"></div>
+      <label>Rekening bank</label>
+      <select name="bank_name" id="mt-bank"><option value="">Pilih bank</option><option>BPD Bali</option><option>BCA</option><option>BRI</option><option>BNI</option><option>Mandiri</option></select>
+      <input name="bank_account" id="mt-acc" placeholder="Nomor rekening" inputmode="numeric"><input name="bank_holder" id="mt-hold" placeholder="Atas nama">
+      <label>QRIS</label><div id="mt-qris"></div><input type="file" name="qris" accept="image/*">
+      <button class="btn">Simpan perubahan</button>
+    </form>
+  </div>
+  <div class="stats" id="bk-stats" hidden>
+    <div class="card"><b id="s-all">0</b>Total pesanan</div>
+    <div class="card"><b id="s-ready">0</b>Siap dikerjakan</div>
+    <div class="card"><b id="s-earn">Rp0</b>Pendapatan selesai</div>
+  </div>
+  <div class="grid wide" id="bk-list" style="margin-top:16px"></div>
+</section>
+
+<!-- ========== ADMIN ========== -->
+<section class="view" id="v-admin" hidden>
+  <h2>Dashboard Admin</h2>
+  <div class="stats">
+    <div class="card"><b id="a-cus">0</b>Pelanggan</div><div class="card"><b id="a-mua">0</b>MUA terverifikasi</div>
+    <div class="card"><b id="a-bk">0</b>Pemesanan</div><div class="card"><b id="a-rev">Rp0</b>Transaksi terbayar</div>
+  </div>
+  <h3>Verifikasi MUA</h3><div id="a-list"></div>
+</section>
+
+</main>
+<footer>© GlowUp – Find Your Beauty, Book Your Artist.</footer>
+<div id="toast"></div>
+
+<!-- ========== MODAL ========== -->
+<div class="overlay" id="m-price" hidden><div class="modal">
+  <h3>Tawar harga</h3><p class="muted" id="pmeta"></p><div class="big" id="pv"></div>
+  <input type="range" id="pr" step="5000"><div class="between muted"><span id="pmin"></span><span id="pmax"></span></div>
+  <div class="row"><button class="btn" id="pk">Kirim tawaran</button><button class="btn ghost" data-close>Batal</button></div>
+</div></div>
+
+<div class="overlay" id="m-review" hidden><div class="modal">
+  <h3>Bagaimana hasilnya?</h3>
+  <div class="stars" id="sr"><button data-s="1" aria-label="1 bintang">★</button><button data-s="2" aria-label="2 bintang">★</button><button data-s="3" aria-label="3 bintang">★</button><button data-s="4" aria-label="4 bintang">★</button><button data-s="5" aria-label="5 bintang">★</button></div>
+  <textarea id="rc" rows="3" placeholder="Ceritakan pengalamanmu"></textarea>
+  <div class="row"><button class="btn" id="rk">Kirim ulasan</button><button class="btn ghost" data-close>Batal</button></div>
+</div></div>
+
+<div class="overlay" id="m-pay" hidden><div class="modal">
+  <h3>Pembayaran</h3><div class="big" id="pay-amt"></div>
+  <div class="chips" id="pay-m" style="margin:0"><button type="button" class="chip on" data-m="Transfer Bank">Transfer Bank</button><button type="button" class="chip" data-m="QRIS">QRIS</button></div>
+  <div id="pay-bank" class="sum"></div><div id="pay-qris" class="qr" hidden></div>
+  <label>Bukti pembayaran (opsional)</label><input type="file" id="pay-proof" accept="image/*">
+  <div class="row"><button class="btn" id="pay-ok">Saya sudah bayar</button><button class="btn ghost" data-close>Batal</button></div>
+</div></div>
+
+<div class="overlay" id="m-tile" hidden><div class="modal">
+  <div class="light" id="tl"></div><div class="row"><button class="btn ghost" data-close>Tutup</button></div>
+</div></div>
+
+<script src="js/app.js"></script></body></html>
